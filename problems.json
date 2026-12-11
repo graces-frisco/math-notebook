@@ -1,0 +1,42 @@
+[
+  {
+    "id": "p1",
+    "date": "2026-12-11",
+    "tags": [
+      "소인수분해 Prime factorization",
+      "거듭제곱 Powers"
+    ],
+    "title": "맨 앞자리 숫자 구하기",
+    "questionHtml": "The prime factorization of a number is <code>2⁴⁰ · 5³⁶</code>. What is the <b>leftmost digit</b> of the number?",
+    "img": "img/p1.jpg",
+    "note": "",
+    "solutionHtml": "<p class=\"how\">힌트: 2 × 5 = 10 이에요. 2와 5를 짝지어 보세요.</p>\n    <div class=\"ans\">정답: 1</div>\n    <ol>\n      <li>2와 5를 하나씩 짝지으면 10이 돼요. 5는 36개 있으니까 2도 36개만 짝을 지을 수 있어요.</li>\n      <li><code>2⁴⁰ · 5³⁶ = 2⁴ · (2 · 5)³⁶ = 16 · 10³⁶</code></li>\n      <li>16에 10을 36번 곱하면 16 뒤에 0이 36개 붙어요: <code>16000…0</code></li>\n      <li>그래서 맨 앞자리 숫자는 <b>1</b>이에요.</li>\n    </ol>\n    <div class=\"en\"><ol>\n      <li>Pair each 5 with a 2 to make a 10. There are only 36 fives, so you get 36 tens.</li>\n      <li><code>2⁴⁰ · 5³⁶ = 2⁴ · 10³⁶ = 16 · 10³⁶</code></li>\n      <li>That's 16 followed by 36 zeros, so the leftmost digit is <b>1</b>.</li>\n    </ol></div>\n    <div class=\"key\"><b>핵심 아이디어 · Key idea:</b> 2와 5가 보이면 10으로 짝지어 보기. Pair 2s and 5s to make 10s.</div>"
+  },
+  {
+    "id": "p2",
+    "date": "2026-12-11",
+    "tags": [
+      "팩토리얼 Factorial",
+      "끝자리 0 Trailing zeros"
+    ],
+    "title": "n!의 끝에 0이 정확히 6개",
+    "questionHtml": "The number <i>n</i>! ends in exactly 6 zeros. What is the smallest possible value of <i>n</i>?",
+    "img": "img/p2.jpg",
+    "note": "",
+    "solutionHtml": "<p class=\"how\">힌트: 끝의 0은 10 = 2 × 5 하나마다 하나씩 생겨요. 2는 아주 많으니, 5가 몇 개인지만 세면 돼요.</p>\n    <div class=\"ans\">정답: 25</div>\n    <ol>\n      <li><code>n! = 1 × 2 × 3 × … × n</code> 이에요. 예: <code>5! = 120</code></li>\n      <li>끝의 0의 개수 = 곱한 수들 속에 들어 있는 5의 개수예요.</li>\n      <li>5, 10, 15, 20은 5를 하나씩 가지고 있어요. 그래서 <code>24!</code>는 0이 4개예요.</li>\n      <li>25 = 5 × 5 는 5를 <b>두 개</b> 가지고 있어요. 그래서 <code>25!</code>에서 한 번에 4개 → 6개로 뛰어요. (0이 5개인 n!은 없어요!)</li>\n      <li>그래서 가장 작은 n은 <b>25</b>예요.</li>\n    </ol>\n    <div class=\"en\"><ol>\n      <li>Each trailing zero comes from one factor of 10 = 2 × 5. There are always more 2s than 5s, so count the 5s.</li>\n      <li>5, 10, 15 and 20 each give one 5, so 24! ends in 4 zeros.</li>\n      <li>25 = 5 × 5 gives two 5s at once, so 25! jumps from 4 to 6 zeros. The smallest n is <b>25</b>.</li>\n    </ol></div>\n    <div class=\"key\"><b>핵심 아이디어 · Key idea:</b> 끝자리 0 세기 = 5의 개수 세기. 25, 125처럼 5가 여러 번 들어 있는 수를 조심하세요. Count the 5s, and watch out for 25, 125, …</div>"
+  },
+  {
+    "id": "p3",
+    "date": "2026-12-11",
+    "tags": [
+      "최대공약수 GCF",
+      "최소공배수 LCM",
+      "벤 다이어그램 Venn diagram"
+    ],
+    "title": "최대공약수 45, 최소공배수 810인 두 수",
+    "questionHtml": "List two different pairs of integers that have a GCF of 45 and an LCM of 810. Use a Venn diagram to help you solve this problem.",
+    "img": "img/p3.jpg",
+    "note": "",
+    "solutionHtml": "<p class=\"how\">힌트: 두 수를 소인수분해해서, 겹치는 부분(가운데)이 최대공약수, 전부 합친 것이 최소공배수예요.</p>\n    <div class=\"ans\">정답: 45와 810, 90과 405</div>\n    <ol>\n      <li>소인수분해: <code>45 = 3 × 3 × 5</code>, <code>810 = 2 × 3 × 3 × 3 × 3 × 5</code></li>\n      <li>벤 다이어그램의 <b>가운데(겹치는 부분)</b>에는 최대공약수 45의 소인수 <code>3, 3, 5</code>가 들어가요.</li>\n      <li>810에서 가운데를 빼고 남은 소인수는 <code>2, 3, 3</code>이에요. 이걸 왼쪽과 오른쪽에 나눠 넣어요. 단, 3과 3은 같은 쪽에 함께 넣어야 해요. 나눠 넣으면 가운데에 3이 하나 더 생겨서 최대공약수가 커져요.</li>\n    </ol>\n    <div class=\"venn\"><span><b>방법 A:</b> 왼쪽 {없음} · 가운데 {3, 3, 5} · 오른쪽 {2, 3, 3} → <b>45</b>와 <b>810</b></span></div>\n    <div class=\"venn\"><span><b>방법 B:</b> 왼쪽 {2} · 가운데 {3, 3, 5} · 오른쪽 {3, 3} → <b>90</b>과 <b>405</b></span></div>\n    <ol start=\"4\">\n      <li>확인: 90과 405의 최대공약수는 45, 최소공배수는 810. ✓</li>\n    </ol>\n    <div class=\"en\"><ol>\n      <li>45 = 3·3·5 goes in the middle of the Venn diagram (the shared part).</li>\n      <li>810 = 2·3·3·3·3·5, so the leftover factors 2, 3, 3 go on the two sides. Keep the two 3s together, or the GCF would grow.</li>\n      <li>Pairs: <b>45 and 810</b>, <b>90 and 405</b>.</li>\n    </ol></div>\n    <div class=\"key\"><b>핵심 아이디어 · Key idea:</b> 가운데 = 최대공약수, 전체 = 최소공배수. Middle = GCF, everything together = LCM.</div>"
+  }
+]

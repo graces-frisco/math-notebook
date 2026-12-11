@@ -6,21 +6,29 @@
 <meta name="robots" content="noindex, nofollow">
 <title>수학 문제 노트 · Math problem notebook</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#16150f);--card:light-dark(#ffffff,#201f18);--ink:light-dark(#1d1b14,#f1eee2);--soft:light-dark(#6a6556,#aaa591);--line:light-dark(#ece6d3,#34322a);--blue:#2346d8;--yellow:#ffd23f}
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#16150f);--card:light-dark(#ffffff,#201f18);--ink:light-dark(#1d1b14,#f1eee2);--soft:light-dark(#6a6556,#aaa591);--line:light-dark(#ece6d3,#34322a);--blue:#2346d8;--yellow:#ffd23f;--red:#d63c3c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
-header{background:var(--blue);color:#fff;padding:40px max(5vw,16px) 32px}
+header{background:var(--blue);color:#fff;padding:40px max(5vw,16px) 28px}
 header h1{margin:0;font-size:clamp(30px,4.5vw,46px);letter-spacing:-.03em;line-height:1.1}
 header p{margin:10px 0 0;color:#d8deff;max-width:62ch}
-main{max-width:980px;margin:0 auto;padding:28px max(5vw,16px) 64px}
+.admin{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.admin[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--yellow);color:#1d1b14;font:700 16px -apple-system,"Apple SD Gothic Neo",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:28px max(5vw,16px) 40px}
 article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);margin-bottom:28px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .meta span{font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;background:light-dark(#eef1ff,#232a4a);color:light-dark(#2346d8,#9fb0ff)}
 .meta span.n{background:var(--yellow);color:#1d1b14}
+.meta span.new{background:light-dark(#ffe9e2,#3a2320);color:light-dark(#b8432a,#ff9f87)}
 h2{margin:0 0 10px;font-size:22px;letter-spacing:-.02em;line-height:1.3}
 .q{font-size:18px;margin:0 0 14px}
 .q i{font-family:Georgia,serif}
-img{display:block;width:100%;max-width:560px;border-radius:12px;border:1px solid var(--line);margin:0 0 16px}
+.memo{margin:0 0 14px;white-space:pre-wrap}
+article img{display:block;width:100%;max-width:560px;border-radius:12px;border:1px solid var(--line);margin:0 0 16px}
 details{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
 summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display:flex;align-items:center}
 .ans{font-size:20px;font-weight:800;background:var(--yellow);color:#1d1b14;display:inline-block;border-radius:10px;padding:4px 14px;margin:6px 0 12px}
@@ -32,92 +40,260 @@ li{margin-bottom:6px}
 code{font-family:inherit;background:light-dark(#f3f1e9,#2a2920);padding:1px 6px;border-radius:6px;white-space:nowrap}
 .venn{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:8px 0 14px;font-size:15px}
 .how{color:var(--soft);font-size:15px}
+.pending{border-top:1px solid var(--line);padding-top:14px;margin:0;color:var(--soft);font-weight:600}
+.pending small{display:block;font-weight:400;font-size:14px}
+.del{margin-top:14px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--red);font:600 14px -apple-system,sans-serif;cursor:pointer}
+.empty{color:var(--soft);text-align:center;padding:40px 0}
+footer{max-width:980px;margin:0 auto;padding:0 max(5vw,16px) 40px;display:flex;justify-content:flex-end}
+footer button{background:none;border:0;color:var(--soft);font:14px -apple-system,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.3)}
+dialog::backdrop{background:rgb(20 18 10/.5)}
+dialog form{padding:24px}
+dialog h3{margin:0 0 12px;font-size:21px}
+dialog img{display:block;max-width:100%;max-height:40vh;margin:0 auto 14px;border-radius:10px}
+dialog label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+dialog input,dialog textarea{width:100%;font:16px -apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
+dialog textarea{min-height:80px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.row .btn.ghost{color:var(--ink)}
+.status{min-height:1.4em;margin:12px 0 0;font-weight:600;font-size:15px}
+.status.err{color:var(--red)}
+.help{font-size:14px;color:var(--soft);margin:0}
+.help ol{margin:8px 0 0}
+.help a{color:var(--blue)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1b14;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;max-width:calc(100vw - 32px);box-shadow:0 10px 30px rgb(0 0 0/.25)}
 </style>
 </head>
 <body>
 <header>
   <h1>수학 문제 노트 · Math notebook</h1>
   <p>어려웠던 문제를 모아 두는 곳이에요. 먼저 혼자 풀어 보고, 막히면 "힌트와 풀이 보기"를 눌러 확인하세요.<br>Try each problem yourself first. Tap "Show solution" only when you're stuck.</p>
+  <div class="admin" id="admin" hidden>
+    <label class="btn" for="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진 찍기 · Take photo</label>
+    <label class="btn ghost" for="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>사진 고르기 · Choose photo</label>
+    <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+    <input id="pick" type="file" accept="image/*" hidden>
+  </div>
 </header>
-<main>
 
-<article>
-  <div class="meta"><span class="n">문제 1</span><span>소인수분해 Prime factorization</span><span>거듭제곱 Powers</span><span>2026-12-11</span></div>
-  <h2>맨 앞자리 숫자 구하기</h2>
-  <p class="q">The prime factorization of a number is <code>2⁴⁰ · 5³⁶</code>. What is the <b>leftmost digit</b> of the number?</p>
-  <img src="img/p1.jpg" alt="문제 1 사진">
-  <details>
-    <summary>힌트와 풀이 보기 · Show solution</summary>
-    <p class="how">힌트: 2 × 5 = 10 이에요. 2와 5를 짝지어 보세요.</p>
-    <div class="ans">정답: 1</div>
-    <ol>
-      <li>2와 5를 하나씩 짝지으면 10이 돼요. 5는 36개 있으니까 2도 36개만 짝을 지을 수 있어요.</li>
-      <li><code>2⁴⁰ · 5³⁶ = 2⁴ · (2 · 5)³⁶ = 16 · 10³⁶</code></li>
-      <li>16에 10을 36번 곱하면 16 뒤에 0이 36개 붙어요: <code>16000…0</code></li>
-      <li>그래서 맨 앞자리 숫자는 <b>1</b>이에요.</li>
-    </ol>
-    <div class="en"><ol>
-      <li>Pair each 5 with a 2 to make a 10. There are only 36 fives, so you get 36 tens.</li>
-      <li><code>2⁴⁰ · 5³⁶ = 2⁴ · 10³⁶ = 16 · 10³⁶</code></li>
-      <li>That's 16 followed by 36 zeros, so the leftmost digit is <b>1</b>.</li>
-    </ol></div>
-    <div class="key"><b>핵심 아이디어 · Key idea:</b> 2와 5가 보이면 10으로 짝지어 보기. Pair 2s and 5s to make 10s.</div>
-  </details>
-</article>
+<main><div id="list"><p class="empty">불러오는 중… Loading…</p></div></main>
 
-<article>
-  <div class="meta"><span class="n">문제 2</span><span>팩토리얼 Factorial</span><span>끝자리 0 Trailing zeros</span><span>2026-12-11</span></div>
-  <h2>n!의 끝에 0이 정확히 6개</h2>
-  <p class="q">The number <i>n</i>! ends in exactly 6 zeros. What is the smallest possible value of <i>n</i>?</p>
-  <img src="img/p2.jpg" alt="문제 2 사진">
-  <details>
-    <summary>힌트와 풀이 보기 · Show solution</summary>
-    <p class="how">힌트: 끝의 0은 10 = 2 × 5 하나마다 하나씩 생겨요. 2는 아주 많으니, 5가 몇 개인지만 세면 돼요.</p>
-    <div class="ans">정답: 25</div>
-    <ol>
-      <li><code>n! = 1 × 2 × 3 × … × n</code> 이에요. 예: <code>5! = 120</code></li>
-      <li>끝의 0의 개수 = 곱한 수들 속에 들어 있는 5의 개수예요.</li>
-      <li>5, 10, 15, 20은 5를 하나씩 가지고 있어요. 그래서 <code>24!</code>는 0이 4개예요.</li>
-      <li>25 = 5 × 5 는 5를 <b>두 개</b> 가지고 있어요. 그래서 <code>25!</code>에서 한 번에 4개 → 6개로 뛰어요. (0이 5개인 n!은 없어요!)</li>
-      <li>그래서 가장 작은 n은 <b>25</b>예요.</li>
-    </ol>
-    <div class="en"><ol>
-      <li>Each trailing zero comes from one factor of 10 = 2 × 5. There are always more 2s than 5s, so count the 5s.</li>
-      <li>5, 10, 15 and 20 each give one 5, so 24! ends in 4 zeros.</li>
-      <li>25 = 5 × 5 gives two 5s at once, so 25! jumps from 4 to 6 zeros. The smallest n is <b>25</b>.</li>
-    </ol></div>
-    <div class="key"><b>핵심 아이디어 · Key idea:</b> 끝자리 0 세기 = 5의 개수 세기. 25, 125처럼 5가 여러 번 들어 있는 수를 조심하세요. Count the 5s, and watch out for 25, 125, …</div>
-  </details>
-</article>
+<footer><button id="open-setup" type="button">관리자 설정 · Admin</button></footer>
 
-<article>
-  <div class="meta"><span class="n">문제 3</span><span>최대공약수 GCF</span><span>최소공배수 LCM</span><span>벤 다이어그램 Venn diagram</span><span>2026-12-11</span></div>
-  <h2>최대공약수 45, 최소공배수 810인 두 수</h2>
-  <p class="q">List two different pairs of integers that have a GCF of 45 and an LCM of 810. Use a Venn diagram to help you solve this problem.</p>
-  <img src="img/p3.jpg" alt="문제 3 사진">
-  <details>
-    <summary>힌트와 풀이 보기 · Show solution</summary>
-    <p class="how">힌트: 두 수를 소인수분해해서, 겹치는 부분(가운데)이 최대공약수, 전부 합친 것이 최소공배수예요.</p>
-    <div class="ans">정답: 45와 810, 90과 405</div>
-    <ol>
-      <li>소인수분해: <code>45 = 3 × 3 × 5</code>, <code>810 = 2 × 3 × 3 × 3 × 3 × 5</code></li>
-      <li>벤 다이어그램의 <b>가운데(겹치는 부분)</b>에는 최대공약수 45의 소인수 <code>3, 3, 5</code>가 들어가요.</li>
-      <li>810에서 가운데를 빼고 남은 소인수는 <code>2, 3, 3</code>이에요. 이걸 왼쪽과 오른쪽에 나눠 넣어요. 단, 3과 3은 같은 쪽에 함께 넣어야 해요. 나눠 넣으면 가운데에 3이 하나 더 생겨서 최대공약수가 커져요.</li>
-    </ol>
-    <div class="venn"><span><b>방법 A:</b> 왼쪽 {없음} · 가운데 {3, 3, 5} · 오른쪽 {2, 3, 3} → <b>45</b>와 <b>810</b></span></div>
-    <div class="venn"><span><b>방법 B:</b> 왼쪽 {2} · 가운데 {3, 3, 5} · 오른쪽 {3, 3} → <b>90</b>과 <b>405</b></span></div>
-    <ol start="4">
-      <li>확인: 90과 405의 최대공약수는 45, 최소공배수는 810. ✓</li>
-    </ol>
-    <div class="en"><ol>
-      <li>45 = 3·3·5 goes in the middle of the Venn diagram (the shared part).</li>
-      <li>810 = 2·3·3·3·3·5, so the leftover factors 2, 3, 3 go on the two sides. Keep the two 3s together, or the GCF would grow.</li>
-      <li>Pairs: <b>45 and 810</b>, <b>90 and 405</b>.</li>
-    </ol></div>
-    <div class="key"><b>핵심 아이디어 · Key idea:</b> 가운데 = 최대공약수, 전체 = 최소공배수. Middle = GCF, everything together = LCM.</div>
-  </details>
-</article>
+<dialog id="add">
+  <form method="dialog" id="add-form">
+    <h3>새 문제 추가 · Add a problem</h3>
+    <img id="preview" alt="선택한 사진 미리보기">
+    <label for="a-title">제목 (선택) · Title (optional)</label>
+    <input id="a-title" placeholder="예: 분수 나눗셈 문장제">
+    <label for="a-note">메모 (선택) · Note (optional)</label>
+    <textarea id="a-note" placeholder="예: 여기서 막혔어요"></textarea>
+    <label for="a-date">날짜 · Date</label>
+    <input id="a-date" type="date">
+    <p class="status" id="a-status" role="status"></p>
+    <div class="row">
+      <button class="btn ghost" type="button" id="a-cancel">취소 · Cancel</button>
+      <button class="btn" type="submit" id="a-save">올리기 · Upload</button>
+    </div>
+  </form>
+</dialog>
 
-</main>
+<dialog id="setup">
+  <form method="dialog" id="setup-form">
+    <h3>관리자 설정 · Admin setup</h3>
+    <div class="help">
+      이 기기에서 사진을 올리려면 GitHub 키를 한 번 넣어 주세요. 키는 이 기기의 브라우저에만 저장돼요.
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 새 키 만들기</a>를 여세요 (graces-frisco 로그인).</li>
+        <li>Repository access → <b>Only select repositories</b> → <b>math-notebook</b></li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+        <li>Generate token → 키를 복사해서 아래에 붙여 넣으세요.</li>
+      </ol>
+    </div>
+    <label for="s-token">GitHub 키 · Token</label>
+    <input id="s-token" type="password" autocomplete="off" placeholder="github_pat_…">
+    <p class="status" id="s-status" role="status"></p>
+    <div class="row">
+      <button class="btn ghost" type="button" id="s-forget" hidden>이 기기에서 삭제 · Remove</button>
+      <button class="btn ghost" type="button" id="s-cancel">닫기 · Close</button>
+      <button class="btn" type="submit">저장 · Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+  const OWNER = 'graces-frisco', REPO = 'math-notebook', BRANCH = 'main';
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+
+  let token = '';
+  try { token = localStorage.getItem('mn-token') || ''; } catch (e) {}
+  let data = [], sha = null, shot = null, shotUrl = '';
+  const local = {};
+
+  const toB64 = bytes => { let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+  const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+  const gh = (path, opts = {}) => fetch(API + path, { ...opts, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, ...(opts.headers || {}) } });
+
+  function toast(msg) {
+    const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+    document.body.append(t); setTimeout(() => t.remove(), 4500);
+  }
+
+  async function load() {
+    try {
+      if (token) {
+        const r = await gh(`/contents/problems.json?ref=${BRANCH}&t=${Date.now()}`);
+        if (!r.ok) throw new Error(r.status);
+        const j = await r.json(); sha = j.sha; data = JSON.parse(fromB64(j.content));
+      } else {
+        const r = await fetch(`problems.json?t=${Date.now()}`);
+        data = await r.json();
+      }
+    } catch (e) {
+      if (token && !data.length) { const r = await fetch(`problems.json?t=${Date.now()}`); data = await r.json(); }
+    }
+    render();
+  }
+
+  function render() {
+    $('admin').hidden = !token;
+    if (!data.length) { $('list').innerHTML = '<p class="empty">아직 문제가 없어요. No problems yet.</p>'; return; }
+    const rows = data.map((p, i) => [p, i + 1]).reverse();
+    $('list').innerHTML = rows.map(([p, n]) => {
+      const src = local[p.id] || p.img;
+      const title = p.title ? esc(p.title) : `새 문제 · New problem`;
+      const sol = p.solutionHtml
+        ? `<details><summary>힌트와 풀이 보기 · Show solution</summary>${p.solutionHtml}</details>`
+        : `<p class="pending">풀이 준비 중 · Solution coming soon${token ? '<small>Claude에게 "새 문제 풀어 줘"라고 말하면 풀이를 추가해요.</small>' : ''}</p>`;
+      return `<article id="${esc(p.id)}">
+        <div class="meta"><span class="n">문제 ${n}</span>${p.solutionHtml ? '' : '<span class="new">새로 추가 · New</span>'}${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}<span>${esc(p.date)}</span></div>
+        <h2>${title}</h2>
+        ${p.questionHtml ? `<p class="q">${p.questionHtml}</p>` : ''}
+        ${p.note ? `<p class="memo">${esc(p.note)}</p>` : ''}
+        <img src="${esc(src)}" alt="문제 ${n} 사진" loading="lazy">
+        ${sol}
+        ${token && !p.solutionHtml ? `<button class="del" type="button" data-del="${esc(p.id)}">이 문제 삭제 · Delete</button>` : ''}
+      </article>`;
+    }).join('');
+  }
+
+  async function shrink(file) {
+    let bmp;
+    try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { bmp = await createImageBitmap(file); }
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise(res => c.toBlob(res, 'image/jpeg', 0.85));
+  }
+
+  async function chose(input) {
+    const f = input.files[0]; input.value = '';
+    if (!f) return;
+    $('a-status').textContent = ''; $('a-status').className = 'status';
+    $('a-title').value = ''; $('a-note').value = ''; $('a-date').value = today();
+    try { shot = await shrink(f); } catch (e) { toast('이 사진을 열 수 없어요. Could not open this photo.'); return; }
+    if (shotUrl) URL.revokeObjectURL(shotUrl);
+    shotUrl = URL.createObjectURL(shot); $('preview').src = shotUrl;
+    $('add').showModal();
+  }
+  $('cam').addEventListener('change', e => chose(e.target));
+  $('pick').addEventListener('change', e => chose(e.target));
+  $('a-cancel').addEventListener('click', () => $('add').close());
+
+  async function putFile(path, b64, message, fileSha) {
+    const r = await gh(`/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message, content: b64, branch: BRANCH, ...(fileSha ? { sha: fileSha } : {}) }) });
+    if (!r.ok) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
+    return r.json();
+  }
+
+  async function saveData(message, change) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await gh(`/contents/problems.json?ref=${BRANCH}&t=${Date.now()}`);
+      if (!r.ok) throw new Error(String(r.status));
+      const j = await r.json(); sha = j.sha; data = JSON.parse(fromB64(j.content));
+      change(data);
+      try {
+        const out = await putFile('problems.json', toB64(new TextEncoder().encode(JSON.stringify(data, null, 2) + '\n')), message, sha);
+        sha = out.content.sha; return;
+      } catch (e) { if (e.status !== 409 || attempt) throw e; }
+    }
+  }
+
+  $('add-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const st = $('a-status'); st.className = 'status';
+    $('a-save').disabled = true; st.textContent = '올리는 중… Uploading…';
+    try {
+      const d = new Date();
+      const id = `u${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+      const path = `img/${id}.jpg`;
+      const bytes = new Uint8Array(await shot.arrayBuffer());
+      await putFile(path, toB64(bytes), 'Add problem photo (from website)');
+      const entry = { id, date: $('a-date').value || today(), tags: [], title: $('a-title').value.trim(), questionHtml: '', img: path, note: $('a-note').value.trim(), solutionHtml: '' };
+      await saveData('Add problem entry (from website)', list => list.push(entry));
+      local[id] = shotUrl; shotUrl = '';
+      $('add').close(); render();
+      toast('올라갔어요! 다른 기기에서는 1–2분 뒤에 보여요. Uploaded!');
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    } catch (err) {
+      st.className = 'status err';
+      st.textContent = err.status === 401 || err.status === 403
+        ? 'GitHub 키가 맞지 않거나 만료됐어요. 관리자 설정에서 다시 넣어 주세요.'
+        : `올리지 못했어요 (${err.message}). 인터넷 연결을 확인하고 다시 눌러 주세요.`;
+    } finally { $('a-save').disabled = false; }
+  });
+
+  $('list').addEventListener('click', async e => {
+    const b = e.target.closest('[data-del]'); if (!b) return;
+    const id = b.dataset.del;
+    if (!confirm('이 문제를 삭제할까요? Delete this problem?')) return;
+    b.disabled = true;
+    try {
+      const p = data.find(x => x.id === id);
+      await saveData('Remove problem (from website)', list => { const i = list.findIndex(x => x.id === id); if (i >= 0) list.splice(i, 1); });
+      if (p && p.img) {
+        const r = await gh(`/contents/${p.img}?ref=${BRANCH}`);
+        if (r.ok) { const j = await r.json(); await gh(`/contents/${p.img}`, { method: 'DELETE', body: JSON.stringify({ message: 'Remove problem photo (from website)', sha: j.sha, branch: BRANCH }) }); }
+      }
+      render(); toast('삭제했어요. Deleted.');
+    } catch (err) { b.disabled = false; toast(`삭제하지 못했어요 (${err.message}).`); }
+  });
+
+  $('open-setup').addEventListener('click', () => {
+    $('s-token').value = ''; $('s-status').textContent = ''; $('s-status').className = 'status';
+    $('s-forget').hidden = !token;
+    $('setup').showModal();
+  });
+  $('s-cancel').addEventListener('click', () => $('setup').close());
+  $('s-forget').addEventListener('click', () => {
+    token = ''; try { localStorage.removeItem('mn-token'); } catch (e) {}
+    $('setup').close(); render(); toast('이 기기에서 키를 지웠어요.');
+  });
+  $('setup-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = $('s-token').value.trim(), st = $('s-status');
+    if (!t) return;
+    st.className = 'status'; st.textContent = '확인 중… Checking…';
+    try {
+      const r = await fetch(API, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${t}` } });
+      const j = r.ok ? await r.json() : null;
+      if (!j || !j.permissions || !j.permissions.push) throw new Error();
+      token = t; try { localStorage.setItem('mn-token', t); } catch (err) {}
+      $('setup').close(); await load(); toast('설정 완료! 이제 사진을 올릴 수 있어요.');
+    } catch (err) {
+      st.className = 'status err';
+      st.textContent = '이 키로는 math-notebook에 쓸 수 없어요. Contents 권한이 "Read and write"인지 확인해 주세요.';
+    }
+  });
+
+  load();
+}
+</script>
 </body>
 </html>
